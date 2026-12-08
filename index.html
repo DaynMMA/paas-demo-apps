@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Démo statique</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>PaaS demo — Static</h1>
+    <p>Cette page est servie directement par le serveur web, sans application côté serveur.</p>
+    <p>Nom d’hôte de l’adresse d’accès : <code id="hostname">chargement…</code></p>
+    <p>Heure du serveur : <code id="server-time">chargement…</code></p>
+    <p>Contrôle de santé : <a href="/health.html">ouvrir health.html</a></p>
+  </main>
+  <script>
+    document.getElementById('hostname').textContent = window.location.hostname || 'local';
+    fetch(window.location.href, { method: 'HEAD', cache: 'no-store' })
+      .then((response) => {
+        const serverDate = response.headers.get('Date');
+        document.getElementById('server-time').textContent = serverDate || 'indisponible';
+      })
+      .catch(() => {
+        document.getElementById('server-time').textContent = 'indisponible';
+      });
+  </script>
+</body>
+</html>

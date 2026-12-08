@@ -1,0 +1,33 @@
+:root {
+  color: #18332b;
+  background: #f4f7f6;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 38rem;
+  margin: 12vh auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 8px 30px #18332b12;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+code {
+  color: #176b52;
+}
+
+@media (max-width: 42rem) {
+  main {
+    margin: 5vh 1rem;
+    padding: 1.5rem;
+  }
+}
